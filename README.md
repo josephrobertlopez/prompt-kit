@@ -29,6 +29,29 @@ Human + AI collaboration. I have the taste and the methodology. AI has the throu
 
 The site at [jrlopez.dev](https://jrlopez.dev) was built entirely using these patterns — spec-driven development, lattice-ordered execution, AAF-informed content design. The teaching pages are the proof that the methodology works.
 
+## Why this is safer than shell-script AI workflows
+
+Most AI-assisted coding workflows give the AI direct shell access. Prompt injection in those setups can escalate to `rm -rf`, credential exfiltration, or arbitrary code execution. The attack surface is everything the shell can reach.
+
+This methodology has no execution path from prompt to shell. Every artifact is markdown. Every template uses placeholder variables filled by humans, not expanded by shells. The AI generates text — never runs commands.
+
+```
+Shell-script workflow:  user prompt → AI agent → shell commands → your system
+                        (injection here = game over)
+
+prompt-kit workflow:    human writes spec → AI generates text → human reviews → human executes
+                        (injection here = bad markdown, caught at review)
+```
+
+**What this buys you:**
+
+- **No escalation path.** Even if malicious input gets into SPEC.md, the AI produces text. A human reviews before anything touches a system.
+- **Built-in audit trail.** KNOWLEDGE.md → SPEC.md → PLAN.md → output. Every step is a file. Compliance teams can inspect the entire chain.
+- **Blast radius = zero.** Nothing in the prompt chain needs access to secrets, APIs, or infrastructure. The spec files are pure domain knowledge.
+- **Execution inversion.** The AI generates a script. The human reviews it. The human runs it. Prompt injection can corrupt the script text, but the human gate catches it before execution.
+
+This isn't a workaround — it's the architecture. Regex-based guardrails [can't stop certain attack classes](https://jrlopez.dev/teaching/guardrails-engineers.html). The answer isn't better filters. It's separating declaration from execution and putting a human in the loop.
+
 ## Sources
 
 - Chain-of-Thought: Wei et al. (2022) — [arXiv:2201.11903](https://arxiv.org/abs/2201.11903)

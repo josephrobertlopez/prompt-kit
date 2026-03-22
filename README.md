@@ -52,6 +52,41 @@ prompt-kit workflow:    human writes spec → AI generates text → human review
 
 This isn't a workaround — it's the architecture. Regex-based guardrails [can't stop certain attack classes](https://jrlopez.dev/teaching/guardrails-engineers.html). The answer isn't better filters. It's separating declaration from execution and putting a human in the loop.
 
+## Lattice-driven development and verified specs
+
+The spec-folder pattern isn't just file organization — it's a dependency lattice. Each file depends on the one before it, and nothing ships until its dependencies are verified.
+
+```
+KNOWLEDGE.md (domain, constraints, decisions)
+     ↓ verified by: human review
+SPEC.md (requirements, acceptance criteria)
+     ↓ verified by: human review + KNOWLEDGE consistency check
+PLAN.md (phases, tasks, verification steps)
+     ↓ verified by: human review + SPEC coverage check
+OUTPUT (generated code, docs, artifacts)
+     ↓ verified by: human review + PLAN compliance check
+EXECUTION (human runs it)
+```
+
+This is a lattice — not a pipeline. The difference matters:
+
+- **Pipeline:** A → B → C. If A is wrong, C is wrong. You find out at C.
+- **Lattice:** A → B → C, but B is verified against A before C starts. If A is wrong, you find out at B. The error doesn't propagate.
+
+Each layer has a verification gate. Nothing moves forward until the gate passes. This is the same principle as verified spec-driven development in formal methods — the spec IS the contract, and every output is checked against it.
+
+**Why lattice ordering matters for AI workflows:**
+
+AI is fast but unreliable. It will confidently generate wrong output. If you run a pipeline (prompt → code → deploy), a hallucination in the prompt becomes a bug in production. If you run a lattice (prompt → verify → code → verify → review → deploy), hallucinations get caught at verification gates before they propagate.
+
+The spec-folder pattern makes the lattice concrete:
+- KNOWLEDGE.md is the ground truth. Human-written, human-verified.
+- SPEC.md is checked against KNOWLEDGE. Does it contradict any constraint? Does it miss any requirement?
+- PLAN.md is checked against SPEC. Does every requirement have a task? Does every task have a verification step?
+- OUTPUT is checked against PLAN. Does it satisfy the acceptance criteria?
+
+At no point does the AI decide whether its own output is correct. Humans verify at every gate. The AI generates — humans validate. That's the loop.
+
 ## Sources
 
 - Chain-of-Thought: Wei et al. (2022) — [arXiv:2201.11903](https://arxiv.org/abs/2201.11903)

@@ -1,5 +1,9 @@
 # prompt-kit
 
+> **Status:** Active. This is the home of the prompt methodology; the guide, bootcamp and demo repos teach from it.
+>
+> **Family:** Prompt engineering
+
 Reusable prompt engineering methodology. Cheat sheets, templates, and workflows I use daily.
 
 This isn't a prompt library — it's a methodology. The prompts are examples. The framework is the point.
